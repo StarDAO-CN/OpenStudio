@@ -1516,7 +1516,7 @@
   // Stripe Payment Links. Paste the buy.stripe.com URLs here (public links, not secret keys).
   // Demo mode (add ?demo=1 to the address) uses the test links so no real money moves.
   const PAY_LINKS = {
-    live: { pod: 'https://buy.stripe.com/9B600j7Z17Iafpc0a4gQE00', podterm: '', halfday: '' },
+    live: { pod: '', podterm: '', halfday: '' }, // $28 link removed 16 Dec: its price was recurring monthly. Re-add once a one-time price link exists.
     test: { pod: '', podterm: '', halfday: '' }
   };
   const DEMO = new URLSearchParams(location.search).get('demo') === '1';
