@@ -10,7 +10,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<meta name="author" content="Open Studio Ltd">
+<meta name="author" content="Open Studio">
 <link rel="canonical" href="https://openstudio.nz/">
 <meta property="og:title" content="Open Studio | Neurodivergent AI Film & Co-Op Gaming Group Classes NZ">
 <meta property="og:description" content="Welcoming AI film and co-op gaming classes for neurodivergent kids, teens and adults across Aotearoa. IF and out-of-pocket options. Camera-off friendly.">
@@ -25,7 +25,7 @@
     {
       "@type": "Organization",
       "@id": "https://openstudio.nz/#organization",
-      "name": "Open Studio Ltd",
+      "name": "Open Studio",
       "alternateName": "Open Studio",
       "url": "https://openstudio.nz",
       "logo": "https://openstudio.nz/logo-512.png",
@@ -81,6 +81,23 @@
               "price": "28.00",
               "priceCurrency": "NZD",
               "unitText": "HOUR",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Full 4-Part Holiday Course",
+              "description": "One tutor-led small-group course in 4 weekly one-hour parts."
+            },
+            "price": "99.00",
+            "priceCurrency": "NZD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "99.00",
+              "priceCurrency": "NZD",
+              "unitText": "COURSE",
               "valueAddedTaxIncluded": false
             }
           },
@@ -163,15 +180,7 @@
           "name": "How much does Open Studio cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Over the summer holiday sprint (21 December to 29 January) small group classes cost $28 per hour (+ GST), and each course has 4 weekly parts. Half-day blocks ($85 + GST for 3 hours), 1-on-1 sessions ($55 and $69 per hour + GST) and the Gaming Buddies group are coming soon. Funding options include Individualised Funding (Manawanui / Your Way | Kia Roha) and out-of-pocket payment."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does Open Studio accept Individualised Funding?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. We work with Manawanui, Your Way | Kia Roha and other IF Hosts."
+            "text": "Over the summer holiday sprint (21 December to 26 January) small group classes cost $28 per hour (+ GST), and each course has 4 weekly parts. A full 4-part course is $99 (+ GST). Half-day blocks ($85 + GST for 3 hours), 1-on-1 sessions ($55 and $69 per hour + GST) and the Gaming Buddies group are coming soon. Funding options include Individualised Funding (Manawanui / Your Way | Kia Roha) and out-of-pocket payment."
           }
         },
         {
@@ -187,7 +196,7 @@
           "name": "Where is Open Studio based?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open Studio Ltd is based in Auckland and runs sessions online nationwide across New Zealand. In-person options in Auckland are coming later."
+            "text": "Open Studio is based in Auckland and runs sessions online nationwide across New Zealand. In-person options in Auckland are coming later."
           }
         }
       ]
@@ -1004,7 +1013,7 @@
     <section id="tab-home" class="tab-panel active">
       <div class="hero-box">
         <div class="hero-copy">
-          <p class="sprint-badge">Summer holiday sprint &middot; 21 Dec to 29 Jan</p>
+          <p class="sprint-badge">Summer holiday sprint &middot; 21 Dec to 26 Jan</p>
           <h1>Make AI films &amp; play co-op games with a tutor and a small crew.</h1>
           <p>Join a friendly, tutor-led small-group course this summer: make AI films, design games, create comics, build worlds or score scenes. Open Studio is made for autistic, ADHD and disabled kids, teens and adults across New Zealand. Camera off and text chat are always fine. Pay with Individualised Funding (IF) or privately.</p>
           <div class="hero-actions">
@@ -1045,7 +1054,7 @@
     <!-- TAB: PRICING -->
     <section id="tab-pricing" class="tab-panel">
       <h3 class="section-title" id="pricing">Simple Pricing for NZ Families</h3>
-      <p class="section-sub">All prices exclude GST. Open Studio works with Individualised Funding (Manawanui, Your Way | Kia Roha) and direct payment. This summer we run tutor-led small-group courses (21 December to 29 January). Half-Day Blocks, 1-on-1 sessions and the Gaming Buddies group are coming soon.</p>
+      <p class="section-sub">All prices exclude GST. Open Studio works with Individualised Funding (Manawanui, Your Way | Kia Roha) and direct payment. This summer we run tutor-led small-group courses (21 December to 26 January). Half-Day Blocks, 1-on-1 sessions and the Gaming Buddies group are coming soon.</p>
 
       <div class="grid-4">
         <div class="card">
@@ -1053,7 +1062,7 @@
             <span class="tag-top">Summer holiday sprint &bull; Out-of-Pocket &amp; IF</span>
             <h4>Small Group Class (3&ndash;4 Learners)</h4>
             <div class="price-big">$28 <small>/ hr (+ GST)</small></div>
-            <p style="font-size:0.86rem; color:var(--muted);">Or $224 + GST for an 8-week school term</p>
+            <p style="font-size:0.86rem; color:var(--muted);">Or $99 + GST for a full 4-part course. The $224 + GST 8-week term pack is coming soon.</p>
             <ul>
               <li>Grouped by age and interests</li>
               <li>Tutor-led, calm 4-person class</li>
@@ -1208,7 +1217,8 @@
             <label for="bTier">Pricing Tier &amp; Duration</label>
             <select id="bTier" class="form-control" onchange="syncTickets()">
               <option value="pod|28|1" selected>Small Group Class &mdash; 1 Hour, one part ($28 + GST)</option>
-              <option value="podterm|224|8">Small Group Class &mdash; 8-Week Term Pack ($224 + GST)</option>
+              <option value="course|99|4">Full 4-Part Course &mdash; 4 Weekly Parts ($99 + GST)</option>
+              <option value="podterm|224|8" disabled data-soon="1">Small Group Class &mdash; 8-Week Term Pack ($224 + GST)</option>
               <option value="halfday|85|3" disabled data-soon="1">Half-Day Block &mdash; 3 Hours ($85 + GST)</option>
               <option value="flexi1on1|55|1" disabled data-soon="1">1-on-1 Starter / Flexi Online &mdash; 1 Hour ($55 + GST)</option>
               <option value="flexi2hr|99|2" disabled data-soon="1">1-on-1 Starter / Flexi Online &mdash; 2-Hour Block ($99 + GST)</option>
@@ -1227,7 +1237,7 @@
           </div>
 
           <div class="form-group">
-            <label id="calLabel">Preferred date (summer holiday sprint: 21 Dec to 29 Jan)</label>
+            <label id="calLabel">Preferred date (summer holiday sprint: 21 Dec to 26 Jan)</label>
             <div class="cal-nav"><button type="button" onclick="calMove(-1)" aria-label="Previous month">&larr;</button><strong id="calMonthName"></strong><button type="button" onclick="calMove(1)" aria-label="Next month">&rarr;</button></div>
             <div class="cal-grid" id="calGrid" role="group" aria-labelledby="calLabel"></div>
           </div>
@@ -1248,7 +1258,7 @@
           <h4 style="font-size:1.2rem; margin-bottom:10px;">Choose a ticket</h4>
           <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">Tap a ticket to select it. All prices exclude GST.</p>
           <div class="ticket-list" id="ticketList"></div>
-          <p class="fine-print" id="payNote">Each course has 4 weekly parts, booked one at a time. Send your request first. Once we confirm your place and tutor, we email you a class link. Payment is made before the class starts.</p>
+          <p class="fine-print" id="payNote">Each course has 4 weekly parts. Book one part at a time, or the full course. Send your request first. Once we confirm your place and tutor, we email you a class link. Payment is made before the class starts.</p>
           <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
             <button class="btn-primary" onclick="emailRequest()">Send Session Request</button>
             <a class="btn-secondary pay-btn" id="payBtn" href="#" target="_blank" rel="noopener" hidden>Pay securely (Stripe)</a>
@@ -1274,7 +1284,7 @@
 
         <h4 style="margin-bottom:6px;">What can you do at Open Studio?</h4>
         <ul>
-          <li>This summer (21 December to 29 January) join a tutor-led small-group course. There are 5 to choose from: AI Movie Makers, Game Makers, Comic &amp; Character Lab, Worldbuilding &amp; Story Quest, and Sound &amp; Soundtrack Studio.</li>
+          <li>This summer (21 December to 26 January) join a tutor-led small-group course. There are 5 to choose from: AI Movie Makers, Game Makers, Comic &amp; Character Lab, Worldbuilding &amp; Story Quest, and Sound &amp; Soundtrack Studio.</li>
           <li>Each course has 4 weekly parts, and you book one part at a time.</li>
           <li>Coming soon: the Gaming Buddies group, half-day blocks and 1-on-1 sessions.</li>
           <li>Keep your camera off or use text chat whenever you want.</li>
@@ -1283,6 +1293,7 @@
         <h4 style="margin-bottom:6px;">How much does Open Studio cost?</h4>
         <ul>
           <li><strong>$28 per hour</strong> (+ GST) for a small online group class of 3–4 learners. One part of a course is one hour.</li>
+          <li><strong>$99</strong> (+ GST) for a full 4-part course (4 weekly parts).</li>
           <li>Coming soon: <strong>$85</strong> (+ GST) for a 3-hour half-day block, <strong>$55 per hour</strong> for standard 1-on-1 sessions, and <strong>$69 per hour</strong> for complex-support 1-on-1 sessions (all + GST).</li>
           <li>Funding options: Individualised Funding (Manawanui / Your Way | Kia Roha) or out-of-pocket.</li>
         </ul>
@@ -1295,7 +1306,7 @@
         </ul>
 
         <h4 style="margin-bottom:6px;">Where is Open Studio based?</h4>
-        <p>Open Studio Ltd is based in Auckland and runs sessions online nationwide across New Zealand. In-person options in Auckland are coming later.</p>
+        <p>Open Studio is based in Auckland and runs sessions online nationwide across New Zealand. In-person options in Auckland are coming later.</p>
       </div>
     </section>
   </main>
@@ -1311,7 +1322,7 @@
       <div><h4>Explore</h4><a href="#home">Home</a><a href="#profile">Book a Session</a><a href="#pricing">Pricing</a><a href="#easyread">Plain-Language Guide</a></div>
       <div><h4>Funding &amp; safety</h4><p>Individualised Funding options</p><p>Camera-off &amp; text-chat friendly</p><p>Privacy, safeguarding and cancellation information: email us and we will send it through.</p></div>
     </div>
-    <p class="foot-legal">&copy; 2026 Open Studio Ltd</p>
+    <p class="foot-legal">&copy; 2026 Open Studio</p>
   </footer>
 
 <script>
@@ -1444,7 +1455,7 @@
   function renderParts() {
     const sel = document.getElementById('bPart'); if (!sel) return;
     const c = courseByName(selectedCourse), prev = sel.value;
-    sel.innerHTML = c.parts.map((p, i) => `<option value="Part ${i + 1}: ${esc(p)}">Part ${i + 1}: ${esc(p)}</option>`).join('');
+    sel.innerHTML = c.parts.map((p, i) => `<option value="Part ${i + 1}: ${esc(p)}">Part ${i + 1}: ${esc(p)}</option>`).join('') + '<option value="All 4 parts (full course)">All 4 parts (full course)</option>';
     if (Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
   }
   function updatePassport() {
@@ -1465,8 +1476,8 @@
 
   // Calendar: real current month, past days disabled, month navigation
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  // Summer holiday sprint window. NZ schools restart between 28 Jan and 3 Feb 2027, so we end on Fri 29 Jan. Change here only.
-  const SPRINT_START = new Date(2026, 11, 21), SPRINT_END = new Date(2027, 0, 29);
+  // Summer holiday sprint window. NZ schools restart between 28 Jan and 3 Feb 2027, so we end on Tue 26 Jan. Change here only.
+  const SPRINT_START = new Date(2026, 11, 21), SPRINT_END = new Date(2027, 0, 26);
   const firstBookable = new Date(Math.max(today.getTime() + 86400000, SPRINT_START.getTime()));
   let selectedDate = firstBookable <= SPRINT_END ? firstBookable : SPRINT_START;
   let calY = selectedDate.getFullYear(), calM = selectedDate.getMonth();
@@ -1510,8 +1521,8 @@
   // Stripe Payment Links. Paste the buy.stripe.com URLs here (public links, not secret keys).
   // Demo mode (add ?demo=1 to the address) uses the test links so no real money moves.
   const PAY_LINKS = {
-    live: { pod: '', podterm: '', halfday: '' }, // $28 link removed 16 Dec: its price was recurring monthly. Re-add once a one-time price link exists.
-    test: { pod: '', podterm: '', halfday: '' }
+    live: { pod: '', course: '', podterm: '', halfday: '' }, // $28 link removed 16 Dec: its price was recurring monthly. Re-add once a one-time price link exists.
+    test: { pod: '', course: '', podterm: '', halfday: '' }
   };
   const DEMO = new URLSearchParams(location.search).get('demo') === '1';
   function syncPay() {
@@ -1536,6 +1547,8 @@
       t.setAttribute('aria-pressed', on);
     });
     syncPay();
+    const part = document.getElementById('bPart');
+    if (part) { if (cur.startsWith('course|')) part.value = 'All 4 parts (full course)'; else if (part.value === 'All 4 parts (full course)') part.selectedIndex = 0; }
   }
   function emailRequest() {
     const { subtotal, hrs } = tierInfo();
@@ -1560,7 +1573,7 @@
     const m = document.getElementById('bTime').value.match(/(\d+):(\d+)\s*(AM|PM)/i);
     let h = parseInt(m[1], 10) % 12 + (m[3].toUpperCase() === 'PM' ? 12 : 0);
     const mins = parseInt(m[2], 10);
-    const dur = code === 'podterm' ? 1 : hrs;
+    const dur = (code === 'podterm' || code === 'course') ? 1 : hrs;
     const p = n => String(n).padStart(2, '0');
     const d = selectedDate;
     const ymd = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
@@ -1584,6 +1597,7 @@
 
   buildCalendar();
   renderCourses();
+  renderParts();
   buildTickets();
   syncTickets();
   if (location.hash) routeFromHash();
