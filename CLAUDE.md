@@ -14,7 +14,7 @@ Single-file static site: `index.html` (HTML, CSS and JS inline, no build step). 
 - Keep this repo public-site-only: never commit client, family or tutor data, or the hub spreadsheet.
 
 ## Open items
-- Gallery slide 2 image has the Open Studio emblem baked in; remove or replace.
+- Gallery: the `GALLERY` list in `index.html` drives the home carousel (files in `media/`). The 6 `sample: true` slides are original placeholder artwork labelled "Sample artwork"; replace them with real creations (written consent; first name and city only for under-18s). Video slides: MP4, muted, about 15s, with a poster.
 - Privacy, safeguarding and cancellation pages are not written yet; the footer currently promises them by email.
 - Main intro-chat buttons use mailto links; swap to the Google Calendar booking page link once it exists.
 - Add an og:image (link-preview picture).
