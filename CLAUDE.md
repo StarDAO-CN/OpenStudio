@@ -3,7 +3,7 @@
 Single-file static site: `index.html` (HTML, CSS and JS inline, no build step). Deployed with GitHub Pages; `CNAME` holds `openstudio.nz`.
 
 ## Project rules
-- Style: dark, minimal DeepSeek-style look. White text, transparent glass buttons, Inter font. Header has only the logo (Open Frame mark + wordmark) plus Home, Book a Session, Pricing. Logo files: `assets/logo.svg` (lockup, outlined text), `assets/logo-mark.svg`, `favicon.svg`, PNG icons and `og-image.png` in the repo root.
+- Style: dark, minimal DeepSeek-style look. White text, transparent glass buttons, Inter font. Header has only the logo (Open Frame mark + wordmark) plus Home, Book a Session, Pricing. Logo files: `assets/logo.svg` (lockup, outlined text), `assets/logo-mark.svg`, PNG icons and `og-image.png` in the repo root. No browser-tab favicon (removed on request 16 Dec).
 - Book a Session is two steps: 1 About You (`#profile`, formerly Comfort Profile; includes the 10-class picker per age bracket), 2 Plan a Session (`#booking`) with price tickets. Plain-Language Guide (`#easyread`) is a footer link only.
 - Prices are fixed and exclude GST: Small Group Class $28/hr (was Pod) or $224 per 8-week term; Half-Day Block $85 (3 hrs); 1-on-1 Flexi $55/hr or $99 (2 hrs); Complex Support $69/hr or $129 (2 hrs). If a price changes, update the Pricing tab, the ticket and dropdown options, the FAQ, the JSON-LD and the Plain-Language Guide in one pass.
 - Tone and delivery: casual wording. Classes are tutor-led small groups for now (say "tutor", not "mentor"). 1-on-1 prices stay listed.
