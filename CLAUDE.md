@@ -1,0 +1,18 @@
+# Open Studio website (openstudio.nz)
+
+Single-file static site: `index.html` (HTML, CSS and JS inline, no build step). Deployed with GitHub Pages; `CNAME` holds `openstudio.nz`.
+
+## Project rules
+- Style: dark, minimal DeepSeek-style look. White text, transparent glass buttons, Inter font. Header has only the wordmark plus Home, Book a Session, Pricing.
+- Book a Session is two steps: 1 Comfort Profile (`#profile`), 2 Plan a Session (`#booking`) with price tickets. Plain-Language Guide (`#easyread`) is a footer link only.
+- Prices are fixed and exclude GST: Pod $28/hr or $224 per 8-week term; Half-Day Block $85 (3 hrs); 1-on-1 Flexi $55/hr or $99 (2 hrs); Complex Support $69/hr or $129 (2 hrs). If a price changes, update the Pricing tab, the ticket and dropdown options, the FAQ, the JSON-LD and the Plain-Language Guide in one pass.
+- Contact: book@openstudio.nz. Domain: openstudio.nz (no www).
+- Do NOT claim: Police-vetting, compliant tax invoices, Carer Support or any subsidy alignment.
+- Exactly one `<h1>` (the hero headline). Keep accessibility: keyboard-usable controls, visible focus, contrast of at least 4.5:1, reduced-motion support.
+- Keep this repo public-site-only: never commit client, family or tutor data, or the hub spreadsheet.
+
+## Open items
+- Gallery slide 2 image has the Open Studio emblem baked in; remove or replace.
+- Privacy, safeguarding and cancellation pages are not written yet; the footer currently promises them by email.
+- Main intro-chat buttons use mailto links; swap to the Google Calendar booking page link once it exists.
+- Add an og:image (link-preview picture).
