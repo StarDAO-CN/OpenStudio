@@ -7,6 +7,7 @@ Single-file static site: `index.html` (HTML, CSS and JS inline, no build step). 
 - Book a Session is two steps: 1 About You (`#profile`, formerly Comfort Profile; includes the 10-class picker per age bracket), 2 Plan a Session (`#booking`) with price tickets. Plain-Language Guide (`#easyread`) is a footer link only.
 - Prices are fixed and exclude GST: Small Group Class $28/hr (was Pod) or $224 per 8-week term; Half-Day Block $85 (3 hrs); 1-on-1 Flexi $55/hr or $99 (2 hrs); Complex Support $69/hr or $129 (2 hrs). If a price changes, update the Pricing tab, the ticket and dropdown options, the FAQ, the JSON-LD and the Plain-Language Guide in one pass.
 - Tone and delivery: casual wording. Classes are tutor-led small groups for now (say "tutor", not "mentor"). 1-on-1 prices stay listed.
+- Payments: Stripe Payment Links (no keys, no server). URLs live in `PAY_LINKS` in `index.html` (live and test sets); `?demo=1` switches to test links. Only Group Class, Term and Half-Day have links; 1-on-1 is invoiced by hand. Never commit secret keys.
 - Contact: book@openstudio.nz. Domain: openstudio.nz (no www).
 - Do NOT claim: Police-vetting, compliant tax invoices, Carer Support or any subsidy alignment.
 - Exactly one `<h1>` (the hero headline). Keep accessibility: keyboard-usable controls, visible focus, contrast of at least 4.5:1, reduced-motion support.

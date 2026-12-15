@@ -1227,8 +1227,10 @@
           <h4 style="font-size:1.2rem; margin-bottom:10px;">Choose a ticket</h4>
           <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">Tap a ticket to select it. All prices exclude GST.</p>
           <div class="ticket-list" id="ticketList"></div>
+          <p class="fine-print" id="payNote">Send your request first. Once we confirm your place and tutor, we email you a class link. Payment is made before the class starts.</p>
           <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
             <button class="btn-primary" onclick="emailRequest()">Send Session Request</button>
+            <a class="btn-secondary pay-btn" id="payBtn" href="#" target="_blank" rel="noopener" hidden>Pay securely (Stripe)</a>
             <button class="btn-secondary" onclick="downloadICS()">Download Calendar Reminder (.ics)</button>
           </div>
         </div>
@@ -1472,6 +1474,26 @@
       return `<button type="button" class="ticket" data-value="${o.value}" aria-pressed="false" onclick="pickTier(this.dataset.value)"><span class="t-info"><span class="t-name">${name}</span><span class="t-dur">${dur || ''}</span></span><span class="t-price">$${amt}<small> + GST</small></span></button>`;
     }).join('');
   }
+  // Stripe Payment Links. Paste the buy.stripe.com URLs here (public links, not secret keys).
+  // Demo mode (add ?demo=1 to the address) uses the test links so no real money moves.
+  const PAY_LINKS = {
+    live: { pod: '', podterm: '', halfday: '' },
+    test: { pod: '', podterm: '', halfday: '' }
+  };
+  const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+  function syncPay() {
+    const btn = document.getElementById('payBtn'); if (!btn) return;
+    const url = (PAY_LINKS[DEMO ? 'test' : 'live'] || {})[tierInfo().code];
+    if (url) { btn.href = url; btn.hidden = false; btn.textContent = DEMO ? 'Pay with test card (demo)' : 'Pay securely (Stripe)'; }
+    else { btn.hidden = true; }
+  }
+  if (DEMO) {
+    const bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'background:#2B2B4A;color:#fff;text-align:center;padding:8px 12px;font-size:0.9rem;border-bottom:1px solid #4D6BFE';
+    bar.textContent = 'Demo mode: payments use Stripe test cards. No real money is taken.';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
   function pickTier(value) { document.getElementById('bTier').value = value; syncTickets(); }
   function syncTickets() {
     const cur = document.getElementById('bTier').value;
@@ -1480,6 +1502,7 @@
       t.classList.toggle('selected', on);
       t.setAttribute('aria-pressed', on);
     });
+    syncPay();
   }
   function emailRequest() {
     const { subtotal, hrs } = tierInfo();
