@@ -947,6 +947,9 @@
   .cap-title { font-weight:600; font-size:0.9rem; }
   .cap-by { font-weight:400; font-size:0.875rem; color:rgba(255,255,255,0.78); }
   .sample-tag { font-style:normal; font-size:0.75rem; padding:1px 7px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); color:#fff; margin-right:4px; }
+  .ph { height:222px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin:10px 14px 0; border:1px dashed rgba(255,255,255,0.3); border-radius:14px; background:rgba(255,255,255,0.04); text-align:center; }
+  .ph-main { font-weight:600; font-size:1rem; color:#FFFFFF; }
+  .ph-sub { font-size:0.875rem; color:rgba(255,255,255,0.72); }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161618'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23ffffff' stroke-width='6'/%3E%3C/svg%3E">
 <meta name="robots" content="index, follow">
@@ -1290,25 +1293,26 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Rotating Hero Gallery. Add a creation by adding one line to GALLERY.
   // type: 'image' or 'video' (MP4, muted, about 15s max; give a poster image). Files live in /media.
-  // sample: true shows a "Sample artwork" tag. Remove it once the work is a real creation with permission to share.
+  // type: 'placeholder' shows a "coming soon" tile. Replace each with a real image or video once you have permission to share it.
   const GALLERY = [
-    { type: 'image', src: 'media/gaming-buddies.jpg', alt: 'Two people playing co-op video games together with controllers', title: 'Gaming Buddies', by: '', place: 'Online & Auckland' },
-    { type: 'image', src: 'media/harbour-dragon.svg', alt: 'A dragon flying over a harbour bridge under the moon, shown as a film still', title: 'Harbour Dragon', by: 'Sample Creator', place: 'Auckland', sample: true },
-    { type: 'image', src: 'media/block-world.svg', alt: 'A block-built island with a lake and two players', title: 'Block World', by: 'Sample Creator', place: 'Wellington', sample: true },
-    { type: 'image', src: 'media/comic-panels.svg', alt: 'Three comic panels of cats in space helmets counting down to a rocket launch', title: 'Moon Cats', by: 'Sample Creator', place: 'Christchurch', sample: true },
-    { type: 'image', src: 'media/soundtrack.svg', alt: 'A film editing timeline with music, voice and sound effect tracks', title: 'Soundtrack Studio', by: 'Sample Creator', place: 'Hamilton', sample: true },
-    { type: 'image', src: 'media/creature-lab.svg', alt: 'A design sheet of three friendly cartoon creatures', title: 'Creature Lab', by: 'Sample Creator', place: 'Tauranga', sample: true },
-    { type: 'image', src: 'media/world-map.svg', alt: 'A fantasy island map with mountains, forest and a treasure route', title: 'The Storm Cove Isles', by: 'Sample Creator', place: 'Dunedin', sample: true }
+    { type: 'placeholder', label: 'AI film still or short film', title: 'Your AI film here', by: 'Creator first name', place: 'City' },
+    { type: 'placeholder', label: 'Co-op game or game world', title: 'Your game world here', by: 'Creator first name', place: 'City' },
+    { type: 'placeholder', label: 'Comic or story', title: 'Your comic or story here', by: 'Creator first name', place: 'City' },
+    { type: 'placeholder', label: 'Music or soundtrack', title: 'Your soundtrack here', by: 'Creator first name', place: 'City' },
+    { type: 'placeholder', label: 'Character or creature design', title: 'Your character design here', by: 'Creator first name', place: 'City' },
+    { type: 'placeholder', label: 'World map or worldbuilding', title: 'Your world map here', by: 'Creator first name', place: 'City' }
   ];
   const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   let currentSlide = 0, hoverPaused = false, manualPaused = reduceMotion, calmPaused = false, slideTimer = null;
   const totalSlides = GALLERY.length;
   document.getElementById('gallerySlides').innerHTML = GALLERY.map((g, i) => {
-    const media = g.type === 'video'
+    const media = g.type === 'placeholder'
+      ? `<div class="ph" role="img" aria-label="Placeholder: ${esc(g.label)}"><span class="ph-main">Photo or video coming soon</span><span class="ph-sub">${esc(g.label)}</span></div>`
+      : g.type === 'video'
       ? `<video src="${esc(g.src)}" poster="${esc(g.poster)}" muted playsinline preload="none" controls aria-label="${esc(g.alt)}"></video>`
       : `<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="${i === 0 ? 'eager' : 'lazy'}">`;
     const byline = [g.by ? 'by ' + g.by : '', g.place].filter(Boolean).join(' · ');
-    return `<div class="gallery-slide${i === 0 ? ' active' : ''}${g.src.endsWith('.svg') ? ' contain-img' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${GALLERY.length}">${media}<div class="gallery-caption"><span class="cap-title">${esc(g.title)}</span>${byline ? `<span class="cap-by">${g.sample ? '<em class="sample-tag">Sample artwork</em> ' : ''}${esc(byline)}</span>` : ''}</div></div>`;
+    return `<div class="gallery-slide${i === 0 ? ' active' : ''}${(g.src || '').endsWith('.svg') ? ' contain-img' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${GALLERY.length}">${media}<div class="gallery-caption"><span class="cap-title">${esc(g.title)}</span>${byline ? `<span class="cap-by">${g.type === 'placeholder' ? '<em class="sample-tag">Placeholder</em> ' : ''}${esc(byline)}</span>` : ''}</div></div>`;
   }).join('');
   document.getElementById('galleryDots').innerHTML = GALLERY.map((g, i) => `<button class="g-dot${i === 0 ? ' active' : ''}" aria-label="Show slide ${i + 1}: ${esc(g.title)}" onclick="goSlide(${i})"></button>`).join('');
   function scheduleNext() {
