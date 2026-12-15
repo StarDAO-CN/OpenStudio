@@ -3,7 +3,7 @@
 Single-file static site: `index.html` (HTML, CSS and JS inline, no build step). Deployed with GitHub Pages; `CNAME` holds `openstudio.nz`.
 
 ## Project rules
-- Style: dark, minimal DeepSeek-style look. White text, transparent glass buttons, Inter font. Header has only the wordmark plus Home, Book a Session, Pricing.
+- Style: dark, minimal DeepSeek-style look. White text, transparent glass buttons, Inter font. Header has only the logo (Open Frame mark + wordmark) plus Home, Book a Session, Pricing. Logo files: `assets/logo.svg` (lockup, outlined text), `assets/logo-mark.svg`, `favicon.svg`, PNG icons and `og-image.png` in the repo root.
 - Book a Session is two steps: 1 About You (`#profile`, formerly Comfort Profile; includes the 10-class picker per age bracket), 2 Plan a Session (`#booking`) with price tickets. Plain-Language Guide (`#easyread`) is a footer link only.
 - Prices are fixed and exclude GST: Small Group Class $28/hr (was Pod) or $224 per 8-week term; Half-Day Block $85 (3 hrs); 1-on-1 Flexi $55/hr or $99 (2 hrs); Complex Support $69/hr or $129 (2 hrs). If a price changes, update the Pricing tab, the ticket and dropdown options, the FAQ, the JSON-LD and the Plain-Language Guide in one pass.
 - Tone and delivery: casual wording. Classes are tutor-led small groups for now (say "tutor", not "mentor"). 1-on-1 prices stay listed.
@@ -17,4 +17,3 @@ Single-file static site: `index.html` (HTML, CSS and JS inline, no build step). 
 - Gallery: the `GALLERY` list in `index.html` drives the home carousel. It currently holds 6 placeholder tiles (no images; the earlier sample artwork and stock photo were removed). Replace a tile with `{type:'image'|'video', src:'media/…', alt, title, by, place}` once there is real work and written consent (first name and city only for under-18s). Video: MP4, muted, about 15s, with a poster.
 - Privacy, safeguarding and cancellation pages are not written yet; the footer currently promises them by email.
 - Main intro-chat buttons use mailto links; swap to the Google Calendar booking page link once it exists.
-- Add an og:image (link-preview picture).
