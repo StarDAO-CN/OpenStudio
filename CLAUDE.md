@@ -16,6 +16,6 @@ Single-file static site: `index.html` (HTML, CSS and JS inline, no build step). 
 - Keep this repo public-site-only: never commit client, family or tutor data, or the hub spreadsheet.
 
 ## Open items
-- Gallery: the `GALLERY` list in `index.html` drives the home carousel. It currently holds 6 placeholder tiles (no images; the earlier sample artwork and stock photo were removed). Replace a tile with `{type:'image'|'video', src:'media/…', alt, title, by, place}` once there is real work and written consent (first name and city only for under-18s). Video: MP4, muted, about 15s, with a poster.
+- Gallery: the `GALLERY` list in `index.html` drives the home carousel. The 6 placeholder tiles are filtered out (hidden 17 Dec), so the whole gallery card is hidden until a real image or video is added. Replace a tile with `{type:'image'|'video', src:'media/…', alt, title, by, place}` once there is real work and written consent (first name and city only for under-18s). Video: MP4, muted, about 15s, with a poster.
 - Privacy, safeguarding and cancellation pages are not written yet; the footer currently promises them by email.
 - Main intro-chat buttons use mailto links; swap to the Google Calendar booking page link once it exists.

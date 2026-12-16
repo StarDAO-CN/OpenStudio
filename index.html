@@ -1344,10 +1344,11 @@
     { type: 'placeholder', label: 'Music or soundtrack', title: 'Your soundtrack here', by: 'Creator first name', place: 'City' },
     { type: 'placeholder', label: 'Character or creature design', title: 'Your character design here', by: 'Creator first name', place: 'City' },
     { type: 'placeholder', label: 'World map or worldbuilding', title: 'Your world map here', by: 'Creator first name', place: 'City' }
-  ];
+  ].filter(g => g.type !== 'placeholder'); // placeholders are hidden for now; the gallery card appears once a real image or video is added
   const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   let currentSlide = 0, hoverPaused = false, manualPaused = reduceMotion, calmPaused = false, slideTimer = null;
   const totalSlides = GALLERY.length;
+  if (!totalSlides) document.getElementById('heroGallery').hidden = true;
   document.getElementById('gallerySlides').innerHTML = GALLERY.map((g, i) => {
     const media = g.type === 'placeholder'
       ? `<div class="ph" role="img" aria-label="Placeholder: ${esc(g.label)}"><span class="ph-main">Photo or video coming soon</span><span class="ph-sub">${esc(g.label)}</span></div>`
@@ -1360,6 +1361,7 @@
   document.getElementById('galleryDots').innerHTML = GALLERY.map((g, i) => `<button class="g-dot${i === 0 ? ' active' : ''}" aria-label="Show slide ${i + 1}: ${esc(g.title)}" onclick="goSlide(${i})"></button>`).join('');
   function scheduleNext() {
     clearTimeout(slideTimer);
+    if (!totalSlides) return;
     const v = document.querySelectorAll('.gallery-slide')[currentSlide].querySelector('video');
     const delay = v && !v.paused ? 15000 : 4500;
     slideTimer = setTimeout(() => { if (!hoverPaused && !manualPaused && !calmPaused) nextSlide(); else scheduleNext(); }, delay);
