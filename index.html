@@ -981,14 +981,26 @@
   .bg-video::after { content:""; position:absolute; inset:0; background:rgba(22,22,24,0.78); }
   footer { background:rgba(22,22,24,0.88); }
 
-  /* Gallery page */
-  .art-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; margin-top:22px; }
-  .art-card { margin:0; border:1px solid rgba(255,255,255,0.12); border-radius:18px; background:rgba(30,30,32,0.82); overflow:hidden; }
-  .art-card img { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; background:#0f0f12; }
-  .art-card figcaption { padding:12px 14px 14px; display:flex; flex-direction:column; gap:3px; }
-  .art-title { font-weight:600; color:#fff; font-size:1.02rem; }
-  .art-by { color:rgba(255,255,255,0.72); font-size:0.88rem; }
-  .art-tag { align-self:flex-start; margin-top:6px; font-size:0.75rem; color:rgba(255,255,255,0.85); border:1px solid rgba(255,255,255,0.25); border-radius:999px; padding:2px 10px; }
+  /* Gallery page: full-size rotation */
+  .fs-gallery { position:relative; margin-top:18px; height:calc(100vh - 230px); min-height:360px; max-height:860px; border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); background:#0f0f12; }
+  .fs-slides, .fs-slide { position:absolute; inset:0; }
+  .fs-slide { opacity:0; visibility:hidden; transition:opacity .7s ease, visibility .7s; }
+  .fs-slide.active { opacity:1; visibility:visible; }
+  .fs-blur { position:absolute; inset:-40px; background-size:cover; background-position:center; filter:blur(36px) brightness(.45); }
+  .fs-slide img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .fs-cap { position:absolute; left:0; right:0; bottom:0; padding:56px 22px 58px; display:flex; flex-direction:column; gap:2px; background:linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0)); color:#fff; }
+  .fs-cap strong { font-size:1.15rem; font-weight:600; }
+  .fs-cap span { font-size:0.88rem; color:rgba(255,255,255,0.8); }
+  .fs-tag { align-self:flex-start; margin-bottom:6px; border:1px solid rgba(255,255,255,0.35); border-radius:999px; padding:2px 10px; font-size:0.75rem !important; }
+  .fs-nav { position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,0.3); background:rgba(22,22,24,0.6); color:#fff; font-size:1.8rem; line-height:1; cursor:pointer; backdrop-filter:blur(6px); }
+  .fs-nav:hover { background:rgba(255,255,255,0.16); }
+  .fs-prev { left:14px; } .fs-next { right:14px; }
+  .fs-bar { position:absolute; left:0; right:0; bottom:14px; display:flex; justify-content:center; align-items:center; gap:14px; }
+  .fs-dots { display:flex; gap:8px; }
+  .fs-dot { width:11px; height:11px; border-radius:50%; border:1px solid #fff; background:transparent; padding:0; cursor:pointer; }
+  .fs-dot.active { background:#fff; }
+  .fs-pause { border:1px solid rgba(255,255,255,0.3); background:rgba(22,22,24,0.6); color:#fff; border-radius:999px; padding:4px 14px; font-size:0.82rem; cursor:pointer; }
+  @media (max-width:640px) { .fs-gallery { height:calc(100vh - 260px); } .fs-nav { width:40px; height:40px; } }
   .section-title { scroll-margin-top:90px; }
 </style>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1070,8 +1082,16 @@
     <!-- TAB: GALLERY -->
     <section id="tab-gallery" class="tab-panel">
       <h3 class="section-title" id="gallery">Gallery</h3>
-      <p class="section-sub">Sample comic characters made by Open Studio to show what the Comic &amp; Character Lab can create. Student creations will appear here once families say yes in writing.</p>
-      <div class="art-grid" id="artGrid"></div>
+      <p class="section-sub">Inspiration from the worlds our courses play in. Student creations will appear here once families say yes in writing.</p>
+      <div class="fs-gallery" id="fsGallery" role="region" aria-roledescription="carousel" aria-label="Gallery">
+        <div class="fs-slides" id="fsSlides"></div>
+        <button type="button" class="fs-nav fs-prev" onclick="fsStep(-1)" aria-label="Previous image">&#8249;</button>
+        <button type="button" class="fs-nav fs-next" onclick="fsStep(1)" aria-label="Next image">&#8250;</button>
+        <div class="fs-bar">
+          <div class="fs-dots" id="fsDots"></div>
+          <button type="button" class="fs-pause" id="fsPause" onclick="fsTogglePause()">Pause</button>
+        </div>
+      </div>
     </section>
 
     <!-- TAB: PRICING -->
@@ -1628,19 +1648,40 @@
   if (location.hash) routeFromHash();
 </script>
 <script>
-  // Gallery page: sample characters made by Open Studio (not student work). Replace with real, consented student work when available
-  // (first name and city only for under-18s). Add an entry: { src, alt, title, by }.
-  const SAMPLE_ART = [
-    { src: 'assets/gallery/char-pukeko-pilot.svg', alt: 'Cartoon blue pūkeko bird in yellow flying goggles and a yellow scarf', title: 'Pūkeko Pilot', by: 'Sample character · Open Studio' },
-    { src: 'assets/gallery/char-bolt-9.svg', alt: 'Friendly grey robot with one big blue eye and a red antenna', title: 'Bolt-9', by: 'Sample character · Open Studio' },
-    { src: 'assets/gallery/char-mossy.svg', alt: 'Smiling rock creature with moss and a red mushroom on its head', title: 'Mossy', by: 'Sample character · Open Studio' },
-    { src: 'assets/gallery/char-luna-whiskers.svg', alt: 'Orange space cat wearing a glass helmet', title: 'Luna Whiskers', by: 'Sample character · Open Studio' },
-    { src: 'assets/gallery/char-zephyr.svg', alt: 'Smiling white cloud in a blue star-covered wizard hat holding a star wand', title: 'Zephyr the Cloud Wizard', by: 'Sample character · Open Studio' },
-    { src: 'assets/gallery/char-fennick.svg', alt: 'Orange fox holding a green leaf', title: 'Fennick the Fox', by: 'Sample character · Open Studio' }
+  // Gallery page: full-size rotating images. Add an entry: { src, alt, title, credit }.
+  // Student work: only with written consent (first name and city only for under-18s).
+  const FS_ITEMS = [
+    { src: 'media/gallery/lego-hero.jpg', alt: 'A tiny toy superhero in a black cape standing on a paved path, with soft green and gold lights blurred behind', title: 'Pocket-size hero', credit: 'Photo: Yulia Matvienko, Unsplash' },
+    { src: 'media/gallery/giant-robot.jpg', alt: 'A giant white robot statue seen from below against a blue sky, with the sun flaring off its armour', title: 'Giant robot, real size', credit: 'Photo: Dr C K Huang, Unsplash' },
+    { src: 'media/gallery/comics-flatlay.jpg', alt: 'A pile of colourful vintage comic books with a CD cover showing a masked cartoon character in a green hood on top', title: 'Comics and cover art', credit: 'Photo: Erik Mclean, Unsplash' }
   ];
-  document.getElementById('artGrid').innerHTML = SAMPLE_ART.map((a, i) =>
-    `<figure class="art-card"><img src="${a.src}" alt="${a.alt}" loading="${i < 3 ? 'eager' : 'lazy'}"><figcaption><span class="art-title">${a.title}</span><span class="art-by">${a.by}</span><span class="art-tag">Sample</span></figcaption></figure>`
-  ).join('');
+  (function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const slides = document.getElementById('fsSlides'), dots = document.getElementById('fsDots'), pauseBtn = document.getElementById('fsPause');
+    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    slides.innerHTML = FS_ITEMS.map((g, i) =>
+      `<div class="fs-slide${i === 0 ? ' active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${FS_ITEMS.length}"><div class="fs-blur" style="background-image:url('${esc(g.src)}')"></div><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="${i === 0 ? 'eager' : 'lazy'}"><div class="fs-cap"><span class="fs-tag">Inspiration</span><strong>${esc(g.title)}</strong><span>${esc(g.credit)}</span></div></div>`).join('');
+    dots.innerHTML = FS_ITEMS.map((g, i) => `<button type="button" class="fs-dot${i === 0 ? ' active' : ''}" aria-label="Show image ${i + 1}: ${esc(g.title)}" onclick="fsGo(${i})"></button>`).join('');
+    let cur = 0, timer = null, paused = reduce, hover = false;
+    function show(i) {
+      cur = (i + FS_ITEMS.length) % FS_ITEMS.length;
+      slides.querySelectorAll('.fs-slide').forEach((el, k) => el.classList.toggle('active', k === cur));
+      dots.querySelectorAll('.fs-dot').forEach((el, k) => el.classList.toggle('active', k === cur));
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (!paused && !hover && document.getElementById('tab-gallery').classList.contains('active')) show(cur + 1); else schedule(); }, 5500);
+    }
+    window.fsStep = d => show(cur + d);
+    window.fsGo = i => show(i);
+    window.fsTogglePause = () => { paused = !paused; pauseBtn.textContent = paused ? 'Play' : 'Pause'; };
+    pauseBtn.textContent = paused ? 'Play' : 'Pause';
+    const box = document.getElementById('fsGallery');
+    box.addEventListener('mouseenter', () => hover = true); box.addEventListener('mouseleave', () => hover = false);
+    box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') fsStep(-1); if (e.key === 'ArrowRight') fsStep(1); });
+    schedule();
+  })();
 </script>
 
 </body>
