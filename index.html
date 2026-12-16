@@ -1031,7 +1031,7 @@
 
       <nav class="nav-tabs" aria-label="Main Navigation">
         <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
-        <button class="nav-btn" data-tab="profile booking" onclick="switchTab('profile')">Book a Session</button>
+        <button class="nav-btn" data-tab="profile booking" onclick="switchTab('booking')">Book a Session</button>
         <button class="nav-btn" data-tab="gallery" onclick="switchTab('gallery')">Gallery</button>
       </nav>
     </div>
@@ -1046,7 +1046,7 @@
           <h1>Make AI films &amp; play co-op games with a tutor and a small crew.</h1>
           <p>Join a friendly, tutor-led small-group course this summer: make AI films, design games, create comics, build worlds or score scenes. Open Studio is made for autistic, ADHD and disabled kids, teens and adults across New Zealand. Camera off and text chat are always fine. Pay with Individualised Funding (IF) or privately.</p>
           <div class="hero-actions">
-            <button class="btn-primary" onclick="switchTab('profile')">Book a Session</button>
+            <button class="btn-primary" onclick="switchTab('booking')">Book a Session</button>
           </div>
         </div>
 
@@ -1164,12 +1164,12 @@
     <!-- TAB 2: SIGN-UP & PROFILE DEMO -->
     <section id="tab-profile" class="tab-panel">
       <div class="stepper" role="navigation" aria-label="Booking steps">
-        <button type="button" class="step active" onclick="switchTab('profile')" aria-current="step"><span>1</span> About You</button>
+        <button type="button" class="step" onclick="switchTab('booking')"><span>1</span> Plan a Session</button>
         <span class="step-line" aria-hidden="true"></span>
-        <button type="button" class="step" onclick="switchTab('booking')"><span>2</span> Plan a Session</button>
+        <button type="button" class="step active" onclick="switchTab('profile')" aria-current="step"><span>2</span> About You</button>
       </div>
-      <h3 class="section-title">Step 1: About You</h3>
-      <p class="section-sub">Tell us a bit about you and pick the course you like the look of. Your tutor uses this to make sessions comfy from the first minute. Your answers go into your request email in the next step. Nothing is stored on this website.</p>
+      <h3 class="section-title">Step 2: About You</h3>
+      <p class="section-sub">Tell us a bit about you. Your tutor uses this to make sessions comfy from the first minute. Your answers go into your request email when you send it below. Nothing is stored on this website.</p>
 
       <div class="split-2">
         <div class="card">
@@ -1187,10 +1187,6 @@
             </select>
           </div>
 
-          <fieldset class="form-group course-fieldset">
-            <legend id="courseLegend">Pick your course <span class="legend-note">(5 courses, 4 parts each. Choose 1)</span></legend>
-            <div class="course-grid" id="courseGrid" role="radiogroup" aria-labelledby="courseLegend"></div>
-          </fieldset>
 
           <div class="form-group">
             <label id="commLabel">How I Prefer to Communicate (choose all that apply)</label>
@@ -1217,8 +1213,13 @@
             <input type="text" id="pInterests" class="form-control" placeholder="e.g. Minecraft, sci-fi worldbuilding, anime trailers" oninput="updatePassport()">
           </div>
 
-          <button class="btn-primary" onclick="switchTab('booking')">Next: Plan a Session &rarr;</button>
-          <p class="fine-print">You can change any of this later with your tutor.</p>
+          <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+            <button class="btn-secondary" onclick="switchTab('booking')">&larr; Back to Plan a Session</button>
+            <button class="btn-primary" onclick="emailRequest()">Send Session Request</button>
+            <a class="btn-secondary pay-btn" id="payBtn" href="#" target="_blank" rel="noopener" hidden>Pay securely (Stripe)</a>
+            <button class="btn-secondary" onclick="downloadICS()">Download Calendar Reminder (.ics)</button>
+          </div>
+          <p class="fine-print">You can change any of this later with your tutor. Your request goes by email. We confirm your place before any payment.</p>
         </div>
 
         <div class="passport-box">
@@ -1237,19 +1238,20 @@
     <!-- TAB 3: BOOKING & IF QUOTE -->
     <section id="tab-booking" class="tab-panel">
       <div class="stepper" role="navigation" aria-label="Booking steps">
-        <button type="button" class="step" onclick="switchTab('profile')"><span>1</span> About You</button>
+        <button type="button" class="step active" onclick="switchTab('booking')" aria-current="step"><span>1</span> Plan a Session</button>
         <span class="step-line" aria-hidden="true"></span>
-        <button type="button" class="step active" onclick="switchTab('booking')" aria-current="step"><span>2</span> Plan a Session</button>
+        <button type="button" class="step" onclick="switchTab('profile')"><span>2</span> About You</button>
       </div>
-      <h3 class="section-title">Step 2: Plan a Session</h3>
-      <p class="section-sub">Check your course, choose which part you want, pick a ticket and a date in the holiday sprint, then email us your request. Dates are requests until we confirm them.</p>
+      <h3 class="section-title">Step 1: Plan a Session</h3>
+      <p class="section-sub">Pick your course and which part you want, choose a ticket and a date in the holiday sprint, then tell us about you in the next step. Dates are requests until we confirm them.</p>
 
       <div class="split-2">
         <div class="card">
-          <div class="form-group">
-            <label>Your Course</label>
-            <div class="class-readout"><strong id="bClass">AI Movie Makers</strong> <button type="button" class="link-btn" onclick="switchTab('profile')">Change</button></div>
-          </div>
+          <fieldset class="form-group course-fieldset">
+            <legend id="courseLegend">Pick your course <span class="legend-note">(5 courses, 4 parts each. Choose 1)</span></legend>
+            <div class="course-grid" id="courseGrid" role="radiogroup" aria-labelledby="courseLegend"></div>
+          </fieldset>
+
 
           <div class="form-group">
             <label for="bPart">Which part? (each course has 4 weekly parts)</label>
@@ -1302,10 +1304,8 @@
           <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">Tap a ticket to select it. All prices exclude GST.</p>
           <div class="ticket-list" id="ticketList"></div>
           <p class="fine-print" id="payNote">Each course has 4 weekly parts. Book one part at a time, or the full course. Send your request first. Once we confirm your place and tutor, we email you a class link. Payment is made before the class starts.</p>
-          <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
-            <button class="btn-primary" onclick="emailRequest()">Send Session Request</button>
-            <a class="btn-secondary pay-btn" id="payBtn" href="#" target="_blank" rel="noopener" hidden>Pay securely (Stripe)</a>
-            <button class="btn-secondary" onclick="downloadICS()">Download Calendar Reminder (.ics)</button>
+          <div class="no-print" style="margin-top:16px;">
+            <button class="btn-primary" onclick="switchTab('profile')">Next: About You &rarr;</button>
           </div>
         </div>
       </div>
@@ -1344,8 +1344,8 @@
         <h4 style="margin-bottom:6px;">How do I start with Open Studio?</h4>
         <ul>
           <li><strong>Step 1:</strong> Book a free 15-minute intro chat (camera-off is fine).</li>
-          <li><strong>Step 2:</strong> Fill in About You: pick your age group and a course, and tell us what helps.</li>
-          <li><strong>Step 3:</strong> Choose which part and a date, and join your tutor-led group class.</li>
+          <li><strong>Step 2:</strong> Plan a Session: pick a course, which part and a date.</li>
+          <li><strong>Step 3:</strong> Fill in About You, tell us what helps, and send your request. Then join your tutor-led group class.</li>
         </ul>
 
         <h4 style="margin-bottom:6px;">Where is Open Studio based?</h4>
@@ -1362,7 +1362,7 @@
   <footer>
     <div class="foot-grid">
       <div><strong class="foot-brand">Open Studio NZ</strong><p>Online across Aotearoa New Zealand.</p><p><a href="mailto:book@openstudio.nz">book@openstudio.nz</a></p></div>
-      <div><h4>Explore</h4><a href="#home">Home</a><a href="#profile">Book a Session</a><a href="#gallery">Gallery</a><a href="#pricing">Pricing</a><a href="#easyread">Plain-Language Guide</a></div>
+      <div><h4>Explore</h4><a href="#home">Home</a><a href="#booking">Book a Session</a><a href="#gallery">Gallery</a><a href="#pricing">Pricing</a><a href="#easyread">Plain-Language Guide</a></div>
     </div>
     <p class="foot-legal">&copy; 2026 Open Studio</p>
   </footer>
@@ -1465,7 +1465,7 @@
       if (sel.options[i].value.startsWith(tierKey + '|')) { sel.selectedIndex = i; break; }
     }
     syncTickets();
-    switchTab('profile');
+    switchTab('booking');
   }
 
   // About You preview (keyboard-accessible chips)
@@ -1511,7 +1511,6 @@
     document.getElementById('outName').textContent = name;
     document.getElementById('outAge').textContent = document.getElementById('pAge').value;
     document.getElementById('outClass').textContent = selectedCourse;
-    document.getElementById('bClass').textContent = selectedCourse;
     renderParts();
     document.getElementById('outComm').textContent = comm;
     document.getElementById('outSensory').textContent = sens;
