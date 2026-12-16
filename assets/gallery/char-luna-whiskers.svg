@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1458"/><stop offset="1" stop-color="#6a2bb0"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/><circle cx="50" cy="60" r="3" fill="#fff" opacity=".85"/><circle cx="340" cy="50" r="4" fill="#fff" opacity=".85"/><circle cx="90" cy="330" r="2.5" fill="#fff" opacity=".85"/><circle cx="350" cy="300" r="3" fill="#fff" opacity=".85"/><circle cx="30" cy="200" r="2" fill="#fff" opacity=".85"/><circle cx="370" cy="170" r="2.5" fill="#fff" opacity=".85"/><circle cx="300" cy="100" r="2" fill="#fff" opacity=".85"/>
+<g stroke="#1b1b2f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="140" y="270" width="120" height="100" rx="30" fill="#f4f6ff"/>
+<rect x="176" y="296" width="48" height="30" rx="8" fill="#6f7fe8"/><circle cx="190" cy="311" r="5" fill="#ffd23f" stroke="none"/><circle cx="210" cy="311" r="5" fill="#ff6b6b" stroke="none"/>
+<path d="M130 160 L116 96 L178 128Z" fill="#f2a65a"/><path d="M270 160 L284 96 L222 128Z" fill="#f2a65a"/>
+<path d="M134 142 L126 112 L158 128Z" fill="#ffb6c1" stroke="none"/><path d="M266 142 L274 112 L242 128Z" fill="#ffb6c1" stroke="none"/>
+<circle cx="200" cy="190" r="72" fill="#f2a65a"/>
+<path d="M160 130 L168 150 M200 120 L200 144 M240 130 L232 150" fill="none" stroke="#c9742a" stroke-width="7"/>
+<ellipse cx="168" cy="190" rx="19" ry="23" fill="#c4f27a"/><ellipse cx="232" cy="190" rx="19" ry="23" fill="#c4f27a"/>
+<ellipse cx="168" cy="190" rx="5" ry="17" fill="#1b1b2f" stroke="none"/><ellipse cx="232" cy="190" rx="5" ry="17" fill="#1b1b2f" stroke="none"/>
+<circle cx="174" cy="181" r="4" fill="#fff" stroke="none"/><circle cx="238" cy="181" r="4" fill="#fff" stroke="none"/>
+<path d="M190 218 L210 218 L200 230Z" fill="#ff7a93"/><path d="M200 230 Q190 244 178 238 M200 230 Q210 244 222 238" fill="none" stroke-width="5"/>
+<path d="M132 216 L98 208 M132 228 L96 232 M268 216 L302 208 M268 228 L304 232" fill="none" stroke-width="4" stroke="#fff"/>
+<circle cx="200" cy="194" r="96" fill="#bfe6ff" fill-opacity=".28" stroke="#fff" stroke-width="8"/>
+<path d="M140 130 Q160 108 190 104" fill="none" stroke="#fff" stroke-width="7" opacity=".9"/>
+<rect x="150" y="286" width="100" height="22" rx="10" fill="#d9defa" stroke="#1b1b2f"/>
+</g></svg>

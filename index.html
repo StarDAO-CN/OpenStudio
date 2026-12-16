@@ -980,6 +980,16 @@
   .bg-video video { width:100%; height:100%; object-fit:cover; display:block; }
   .bg-video::after { content:""; position:absolute; inset:0; background:rgba(22,22,24,0.78); }
   footer { background:rgba(22,22,24,0.88); }
+
+  /* Gallery page */
+  .art-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; margin-top:22px; }
+  .art-card { margin:0; border:1px solid rgba(255,255,255,0.12); border-radius:18px; background:rgba(30,30,32,0.82); overflow:hidden; }
+  .art-card img { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; background:#0f0f12; }
+  .art-card figcaption { padding:12px 14px 14px; display:flex; flex-direction:column; gap:3px; }
+  .art-title { font-weight:600; color:#fff; font-size:1.02rem; }
+  .art-by { color:rgba(255,255,255,0.72); font-size:0.88rem; }
+  .art-tag { align-self:flex-start; margin-top:6px; font-size:0.75rem; color:rgba(255,255,255,0.85); border:1px solid rgba(255,255,255,0.25); border-radius:999px; padding:2px 10px; }
+  .section-title { scroll-margin-top:90px; }
 </style>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://openstudio.nz/og-image.png">
@@ -1010,7 +1020,7 @@
       <nav class="nav-tabs" aria-label="Main Navigation">
         <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
         <button class="nav-btn" data-tab="profile booking" onclick="switchTab('profile')">Book a Session</button>
-        <button class="nav-btn" data-tab="pricing" onclick="switchTab('pricing')">Pricing</button>
+        <button class="nav-btn" data-tab="gallery" onclick="switchTab('gallery')">Gallery</button>
       </nav>
     </div>
   </header>
@@ -1055,6 +1065,13 @@
           <button class="btn-secondary" onclick="switchTab('pricing')">See all pricing &rarr;</button>
         </div>
       </aside>
+    </section>
+
+    <!-- TAB: GALLERY -->
+    <section id="tab-gallery" class="tab-panel">
+      <h3 class="section-title" id="gallery">Gallery</h3>
+      <p class="section-sub">Sample comic characters made by Open Studio to show what the Comic &amp; Character Lab can create. Student creations will appear here once families say yes in writing.</p>
+      <div class="art-grid" id="artGrid"></div>
     </section>
 
     <!-- TAB: PRICING -->
@@ -1325,7 +1342,7 @@
   <footer>
     <div class="foot-grid">
       <div><strong class="foot-brand">Open Studio NZ</strong><p>Online across Aotearoa New Zealand.</p><p><a href="mailto:book@openstudio.nz">book@openstudio.nz</a></p></div>
-      <div><h4>Explore</h4><a href="#home">Home</a><a href="#profile">Book a Session</a><a href="#pricing">Pricing</a><a href="#easyread">Plain-Language Guide</a></div>
+      <div><h4>Explore</h4><a href="#home">Home</a><a href="#profile">Book a Session</a><a href="#gallery">Gallery</a><a href="#pricing">Pricing</a><a href="#easyread">Plain-Language Guide</a></div>
     </div>
     <p class="foot-legal">&copy; 2026 Open Studio</p>
   </footer>
@@ -1402,7 +1419,7 @@
   try { if (localStorage.getItem('os-calm') === '1') setCalm(true); } catch (e) {}
 
   // Tabs with hash links (#home, #profile, #booking, #easyread, #pricing)
-  const TABS = ['home', 'pricing', 'profile', 'booking', 'easyread'];
+  const TABS = ['home', 'gallery', 'pricing', 'profile', 'booking', 'easyread'];
   function switchTab(tabName, fromHash) {
     if (!TABS.includes(tabName)) tabName = 'home';
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -1610,5 +1627,21 @@
   syncTickets();
   if (location.hash) routeFromHash();
 </script>
+<script>
+  // Gallery page: sample characters made by Open Studio (not student work). Replace with real, consented student work when available
+  // (first name and city only for under-18s). Add an entry: { src, alt, title, by }.
+  const SAMPLE_ART = [
+    { src: 'assets/gallery/char-pukeko-pilot.svg', alt: 'Cartoon blue pūkeko bird in yellow flying goggles and a yellow scarf', title: 'Pūkeko Pilot', by: 'Sample character · Open Studio' },
+    { src: 'assets/gallery/char-bolt-9.svg', alt: 'Friendly grey robot with one big blue eye and a red antenna', title: 'Bolt-9', by: 'Sample character · Open Studio' },
+    { src: 'assets/gallery/char-mossy.svg', alt: 'Smiling rock creature with moss and a red mushroom on its head', title: 'Mossy', by: 'Sample character · Open Studio' },
+    { src: 'assets/gallery/char-luna-whiskers.svg', alt: 'Orange space cat wearing a glass helmet', title: 'Luna Whiskers', by: 'Sample character · Open Studio' },
+    { src: 'assets/gallery/char-zephyr.svg', alt: 'Smiling white cloud in a blue star-covered wizard hat holding a star wand', title: 'Zephyr the Cloud Wizard', by: 'Sample character · Open Studio' },
+    { src: 'assets/gallery/char-fennick.svg', alt: 'Orange fox holding a green leaf', title: 'Fennick the Fox', by: 'Sample character · Open Studio' }
+  ];
+  document.getElementById('artGrid').innerHTML = SAMPLE_ART.map((a, i) =>
+    `<figure class="art-card"><img src="${a.src}" alt="${a.alt}" loading="${i < 3 ? 'eager' : 'lazy'}"><figcaption><span class="art-title">${a.title}</span><span class="art-by">${a.by}</span><span class="art-tag">Sample</span></figcaption></figure>`
+  ).join('');
+</script>
+
 </body>
 </html>
