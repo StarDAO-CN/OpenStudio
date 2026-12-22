@@ -1182,7 +1182,7 @@
             <a class="btn-secondary pay-btn" id="payBtn" href="#" target="_blank" rel="noopener" hidden>Pay securely (Stripe)</a>
             <button class="btn-secondary" onclick="downloadICS()">Download Calendar Reminder (.ics)</button>
           </div>
-          <p class="fine-print">You can change any of this later with your tutor. Your request goes by email. We confirm your place before any payment.</p>
+          <p class="fine-print">You can change any of this later with your tutor. Your request goes by email, then you can pay securely. We confirm your date by email. See <a href="#privacy">Privacy and refunds</a>.</p>
         </div>
 
         <div class="passport-box">
@@ -1312,6 +1312,51 @@
         <p>Open Studio is online nationwide across New Zealand.</p>
       </div>
     </section>
+    <section id="tab-privacy" class="tab-panel">
+      <div class="card" style="max-width:780px; margin:0 auto;">
+        <span class="pill-badge">Privacy, safety and refunds</span>
+        <h3 class="section-title" style="margin-top:6px;">How we look after you</h3>
+        <p style="margin-bottom:16px;">Last updated 23 December 2026. Questions? Email <a href="mailto:book@openstudio.nz">book@openstudio.nz</a>.</p>
+
+        <h4 style="margin-bottom:6px;">Your information</h4>
+        <ul>
+          <li>We only ask for what we need to run a class: a first name or nickname, an age bracket, the course, part and date you want, and an email address to send the class link to.</li>
+          <li>Your request goes to us by email. This website does not store what you type.</li>
+          <li>You never have to share health or diagnosis details to book a class.</li>
+          <li>Payments are taken by Stripe. We never see or store your card number.</li>
+          <li>We use Google Workspace (email and Google Meet) to run bookings and classes.</li>
+          <li>We don&rsquo;t sell your information. We keep it only as long as we need it to run classes and keep our records.</li>
+          <li>Under the New Zealand Privacy Act 2020 you can ask to see or correct the information we hold about you. Just email us.</li>
+          <li>If the learner is under 18, a parent or guardian should make the booking.</li>
+        </ul>
+
+        <h4 style="margin-bottom:6px;">Staying safe in group classes</h4>
+        <ul>
+          <li>Cameras are locked off and mics are muted. A learner can use text chat, or talk at show-and-share if they want to.</li>
+          <li>Learners use nicknames in chat. Only invited nicknames are let in, one at a time, and anonymous users are blocked.</li>
+          <li>The tutor joins first and is the only one who can share their screen. For learners under 18 a second adult joins the class as co-host.</li>
+          <li>Tell us straight away if something doesn&rsquo;t feel right: <a href="mailto:book@openstudio.nz">book@openstudio.nz</a>.</li>
+        </ul>
+
+        <h4 style="margin-bottom:6px;">Recordings</h4>
+        <ul>
+          <li>We only record a class with written consent from the families in it.</li>
+          <li>A recording is shared only with the named email addresses of that class&rsquo;s learners and parents, never with an open link.</li>
+          <li>We aim to delete group recordings after about 4 weeks.</li>
+        </ul>
+
+        <h4 style="margin-bottom:6px;">Cancellations and refunds</h4>
+        <ul>
+          <li><strong>Cancel at least 24 hours before class:</strong> full refund, or we move you to another part or date.</li>
+          <li><strong>Less than 24 hours, or a missed class:</strong> no refund, but get in touch and we will try to move you to another date.</li>
+          <li><strong>If we cancel</strong> (for example the tutor is unwell, or fewer than 3 learners are booked): full refund, or a move to another date, your choice.</li>
+          <li><strong>Full 4-part course:</strong> cancel before part 1 for a full refund. After that we refund the parts you haven&rsquo;t attended, worked out as $99 divided by 4.</li>
+          <li>Refunds go back to the card you paid with, usually within 5 to 10 working days depending on your bank.</li>
+          <li><strong>Returning-creator codes:</strong> a code for 10% off is emailed after you attend a session. A refunded session does not earn a code, and any code it earned is cancelled.</li>
+          <li>This doesn&rsquo;t limit your rights under New Zealand consumer law.</li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <section class="cta-band" aria-label="Get started">
@@ -1321,7 +1366,7 @@
   </section>
   <footer>
     <div class="foot-grid">
-      <div><h4>Explore</h4><a href="#home">Home</a><a href="#booking">Book a Session</a><a href="#gallery">Gallery</a><a href="#pricing">Pricing</a><a href="#easyread">Guide</a></div>
+      <div><h4>Explore</h4><a href="#home">Home</a><a href="#booking">Book a Session</a><a href="#gallery">Gallery</a><a href="#pricing">Pricing</a><a href="#easyread">Guide</a><a href="#privacy">Privacy and refunds</a></div>
     </div>
     <p class="foot-legal">&copy; 2026 Open Studio</p>
   </footer>
@@ -1398,7 +1443,7 @@
   try { if (localStorage.getItem('os-calm') === '1') setCalm(true); } catch (e) {}
 
   // Tabs with hash links (#home, #profile, #booking, #easyread, #pricing)
-  const TABS = ['home', 'gallery', 'pricing', 'profile', 'booking', 'easyread'];
+  const TABS = ['home', 'gallery', 'pricing', 'profile', 'booking', 'easyread', 'privacy'];
   function switchTab(tabName, fromHash) {
     if (!TABS.includes(tabName)) tabName = 'home';
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -1518,7 +1563,7 @@
   // Stripe Payment Links. Paste the buy.stripe.com URLs here (public links, not secret keys).
   // Demo mode (add ?demo=1 to the address) uses the test links so no real money moves.
   const PAY_LINKS = {
-    live: { pod: '', course: '', podterm: '', halfday: '' }, // $28 link removed 16 Dec: its price was recurring monthly. Re-add once a one-time price link exists.
+    live: { pod: 'https://book.stripe.com/14A8wP5QT0fIb8WbSMgQE02', course: 'https://book.stripe.com/dRm14n1AD4vYa4S1e8gQE01', podterm: '', halfday: '' }, // one-off NZ$28 part and NZ$99 course links created 23 Dec (promo codes on, nickname field required)
     test: { pod: '', course: '', podterm: '', halfday: '' }
   };
   const DEMO = new URLSearchParams(location.search).get('demo') === '1';
