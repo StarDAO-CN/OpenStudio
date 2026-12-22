@@ -1176,26 +1176,6 @@
           </div>
 
 
-          <div class="form-group">
-            <label id="commLabel">How I Prefer to Communicate (choose all that apply)</label>
-            <div class="chip-group" id="commChips">
-              <span class="chip selected" onclick="toggleChip(this)">Camera-Off Okay</span>
-              <span class="chip selected" onclick="toggleChip(this)">Text Chat Preferred</span>
-              <span class="chip" onclick="toggleChip(this)">Voice Mic</span>
-              <span class="chip" onclick="toggleChip(this)">AAC / Symbol Board</span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>What Helps Me in Class</label>
-            <div class="chip-group" id="sensoryChips">
-              <span class="chip selected" onclick="toggleChip(this)">Visual Agenda First</span>
-              <span class="chip selected" onclick="toggleChip(this)">5-Min Transition Warnings</span>
-              <span class="chip" onclick="toggleChip(this)">Movement Breaks</span>
-              <span class="chip" onclick="toggleChip(this)">Low-Volume Audio</span>
-            </div>
-          </div>
-
           <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
             <button class="btn-secondary" onclick="switchTab('booking')">&larr; Back to Plan a Session</button>
             <button class="btn-primary" onclick="emailRequest()">Send Session Request</button>
@@ -1210,8 +1190,6 @@
           <h4 style="font-size:1.25rem; margin-bottom:12px;">What Your Tutor Sees</h4>
           <div class="passport-row"><strong>Participant:</strong> <span id="outName">Participant</span> &bull; <span id="outAge">Teen Storytellers (Ages 13–17)</span></div>
           <div class="passport-row"><strong>Course:</strong> <span id="outClass">AI Movie Makers</span></div>
-          <div class="passport-row"><strong>Communication Setup:</strong> <span id="outComm">Camera-Off Okay, Text Chat Preferred</span></div>
-          <div class="passport-row"><strong>What Helps:</strong> <span id="outSensory">Visual Agenda First, 5-Min Transition Warnings</span></div>
           <p style="font-size:0.85rem; color:var(--muted); margin-top:12px;">Your tutor gets this heads-up before class.</p>
         </div>
       </div>
@@ -1326,7 +1304,7 @@
         <h4 style="margin-bottom:6px;">How do I start with Open Studio?</h4>
         <ul>
           <li><strong>Step 1:</strong> Plan a Session. Pick a course, which part and a date.</li>
-          <li><strong>Step 2:</strong> On the same page, fill in About You, tell us what helps, and send your request. Then join your tutor-led group class.</li>
+          <li><strong>Step 2:</strong> On the same page, fill in About You and send your request. Then join your tutor-led group class.</li>
           <li><strong>Step 3 (coming soon):</strong> Log in to book more sessions and see your progress.</li>
           <li><strong>Step 4:</strong> Attend a session and we email you a returning-creator code for 10% off your next booking. We want being creative to be affordable for Kiwis.</li>
         </ul>
@@ -1486,14 +1464,10 @@
   }
   function updatePassport() {
     const name = document.getElementById('pName').value.trim() || 'Participant';
-    const comm = Array.from(document.querySelectorAll('#commChips .chip.selected')).map(c => c.textContent).join(', ') || 'Flexible';
-    const sens = Array.from(document.querySelectorAll('#sensoryChips .chip.selected')).map(c => c.textContent).join(', ') || 'Standard calm pacing';
     document.getElementById('outName').textContent = name;
     document.getElementById('outAge').textContent = document.getElementById('pAge').value;
     document.getElementById('outClass').textContent = selectedCourse;
     renderParts();
-    document.getElementById('outComm').textContent = comm;
-    document.getElementById('outSensory').textContent = sens;
     syncTickets();
   }
 
@@ -1583,9 +1557,7 @@
       'Part: ' + document.getElementById('bPart').value,
       'Package: ' + document.getElementById('bTier').selectedOptions[0].textContent,
       'Funding: ' + document.getElementById('bFunding').value,
-      'Requested: ' + fmtDate(selectedDate) + ', ' + document.getElementById('bTime').value,
-      'Communication: ' + document.getElementById('outComm').textContent,
-      'What helps: ' + document.getElementById('outSensory').textContent
+      'Requested: ' + fmtDate(selectedDate) + ', ' + document.getElementById('bTime').value
     ];
     location.href = 'mailto:book@openstudio.nz?subject=' + encodeURIComponent('Session request') + '&body=' + encodeURIComponent(lines.join('\n'));
   }
