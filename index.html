@@ -1196,11 +1196,6 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="pInterests">What you love (games, shows, characters, anything)</label>
-            <input type="text" id="pInterests" class="form-control" placeholder="e.g. Minecraft, sci-fi worldbuilding, anime trailers" oninput="updatePassport()">
-          </div>
-
           <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
             <button class="btn-secondary" onclick="switchTab('booking')">&larr; Back to Plan a Session</button>
             <button class="btn-primary" onclick="emailRequest()">Send Session Request</button>
@@ -1217,8 +1212,7 @@
           <div class="passport-row"><strong>Course:</strong> <span id="outClass">AI Movie Makers</span></div>
           <div class="passport-row"><strong>Communication Setup:</strong> <span id="outComm">Camera-Off Okay, Text Chat Preferred</span></div>
           <div class="passport-row"><strong>What Helps:</strong> <span id="outSensory">Visual Agenda First, 5-Min Transition Warnings</span></div>
-          <div class="passport-row"><strong>Session Icebreaker Hook:</strong> <span id="outInterests">Creative storytelling &amp; games</span></div>
-          <p style="font-size:0.85rem; color:var(--muted); margin-top:12px;">Your tutor gets a heads-up on your interests before class so there is never an awkward blank screen.</p>
+          <p style="font-size:0.85rem; color:var(--muted); margin-top:12px;">Your tutor gets this heads-up before class.</p>
         </div>
       </div>
     </section>
@@ -1492,7 +1486,6 @@
   }
   function updatePassport() {
     const name = document.getElementById('pName').value.trim() || 'Participant';
-    const interests = document.getElementById('pInterests').value.trim() || 'Creative storytelling & games';
     const comm = Array.from(document.querySelectorAll('#commChips .chip.selected')).map(c => c.textContent).join(', ') || 'Flexible';
     const sens = Array.from(document.querySelectorAll('#sensoryChips .chip.selected')).map(c => c.textContent).join(', ') || 'Standard calm pacing';
     document.getElementById('outName').textContent = name;
@@ -1501,7 +1494,6 @@
     renderParts();
     document.getElementById('outComm').textContent = comm;
     document.getElementById('outSensory').textContent = sens;
-    document.getElementById('outInterests').textContent = interests;
     syncTickets();
   }
 
@@ -1593,8 +1585,7 @@
       'Funding: ' + document.getElementById('bFunding').value,
       'Requested: ' + fmtDate(selectedDate) + ', ' + document.getElementById('bTime').value,
       'Communication: ' + document.getElementById('outComm').textContent,
-      'What helps: ' + document.getElementById('outSensory').textContent,
-      'Interests: ' + document.getElementById('outInterests').textContent
+      'What helps: ' + document.getElementById('outSensory').textContent
     ];
     location.href = 'mailto:book@openstudio.nz?subject=' + encodeURIComponent('Session request') + '&body=' + encodeURIComponent(lines.join('\n'));
   }
